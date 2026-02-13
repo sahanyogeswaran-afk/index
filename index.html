@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Form</title>
+
+  <style>
+    /* ===== Google Forms-like Application Form ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f3f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      padding: 28px 14px;
+    }
+
+    .form-wrapper { width: 95%; max-width: 680px; }
+
+    .top-bar {
+      height: 10px;
+      background: #673ab7;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 0 0 12px 12px;
+      padding: 22px;
+      box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .form-title { font-size: 28px; margin: 0; }
+    .form-desc { margin-top: 8px; color: #555; font-size: 14px; }
+    .required-text { color: #d93025; font-size: 13px; margin-top: 10px; }
+
+    .question-box {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .question-box label {
+      font-size: 15px;
+      display: block;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .req { color: #d93025; font-weight: bold; margin-left: 6px; }
+
+    .question-box input, .question-box select, .question-box textarea {
+      width: 100%;
+      padding: 10px 2px;
+      border: none;
+      border-bottom: 2px solid #dadce0;
+      outline: none;
+      font-size: 14px;
+      background: transparent;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    .question-box input:focus,
+    .question-box select:focus,
+    .question-box textarea:focus {
+      border-bottom: 2px solid #673ab7;
+    }
+
+    .submit-btn {
+      margin-top: 20px;
+      background: #673ab7;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+
+    /* ===== Surprise Quiz Page (pink vibe) ===== */
+    .quiz-container {
+      display: none;
+      width: 95%;
+      max-width: 460px;
+      background: linear-gradient(135deg, #ffffff, #ffe0e8);
+      padding: 36px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(255, 0, 120, 0.2);
+      text-align: center;
+      margin-top: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-container h1 {
+      font-size: 1.8em;
+      color: #ff3366;
+      margin-bottom: 12px;
+    }
+    .quiz-container p { margin-top: 0; font-size: 1.05em; }
+
+    button.quiz-btn {
+      background: linear-gradient(135deg, #ff6a88, #ff99ac);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.2s;
+      min-width: 140px;
+    }
+
+    button.quiz-btn:hover { transform: scale(1.06); }
+
+    button.back-btn {
+      background: white;
+      border: 2px solid #ff6a88;
+      color: #ff3366;
+    }
+
+    .final-message {
+      font-size: 1.25em;
+      color: #ff3366;
+      font-weight: bold;
+    }
+
+    .gif-box {
+      margin-top: 14px;
+    }
+    .gif-box img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Hearts (optional extra) */
+    @keyframes floatHearts {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(0.5); opacity: 0; }
+    }
+    .heart {
+      position: fixed;
+      color: #ff5c8d;
+      font-size: 24px;
+      animation: floatHearts 6s linear infinite;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* Fireworks canvas overlay */
+    #fwCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Application Form Page -->
+  <div class="form-wrapper" id="formPage">
+    <div class="top-bar"></div>
+
+    <div class="form-card">
+      <h1 class="form-title">Application Form</h1>
+      <p class="form-desc">Please fill this form carefully. Required.</p>
+      <p class="required-text">* Required</p>
+
+      <!-- Q1 -->
+      <div class="question-box">
+        <label>1. Full Name <span class="req">*</span></label>
+        <input type="text" id="q1" placeholder="Your answer" required>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-box">
+        <label>2. Email Address <span class="req">*</span></label>
+        <input type="text" id="q2" placeholder="Your answer" required>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-box">
+        <label>3. Phone Number <span class="req">*</span></label>
+        <input type="text" id="q3" placeholder="Your answer" required>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-box">
+        <label>4. Position Applying For <span class="req">*</span></label>
+        <select id="q4" required>
+          <option value="">Choose</option>
+          <option>Software Engineer</option>
+          <option>Data Analyst</option>
+          <option>UI/UX Designer</option>
+          <option>HR / Admin</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-box">
+        <label>5. Years of Experience <span class="req">*</span></label>
+        <select id="q5" required>
+          <option value="">Choose</option>
+          <option>0 - Fresher</option>
+          <option>1 - 2 years</option>
+          <option>3 - 5 years</option>
+          <option>5+ years</option>
+        </select>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-box">
+        <label>6. Top Skills (comma separated) <span class="req">*</span></label>
+        <input type="text" id="q6" placeholder="Eg: Java, SQL, React" required>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-box">
+        <label>7. Why should we hire you? <span class="req">*</span></label>
+        <textarea id="q7" rows="3" placeholder="Your answer" required></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Submit</button>
+    </div>
+  </div>
+
+  <!-- Surprise Quiz -->
+  <div class="quiz-container" id="quizBox"></div>
+
+  <!-- Fireworks canvas -->
+  <canvas id="fwCanvas"></canvas>
+
+  <script>
+    const formPage = document.getElementById("formPage");
+    const quizBox = document.getElementById("quizBox");
+
+    const GIF_URL = "https://media1.tenor.com/m/-zo00nO-JRkAAAAd/congratulations-pity.gif";
+
+    let userName = "";
+
+    function submitForm() {
+      const v1 = document.getElementById("q1").value.trim();
+      const v2 = document.getElementById("q2").value.trim();
+      const v3 = document.getElementById("q3").value.trim();
+      const v4 = document.getElementById("q4").value;
+      const v5 = document.getElementById("q5").value;
+      const v6 = document.getElementById("q6").value.trim();
+      const v7 = document.getElementById("q7").value.trim();
+
+      if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6 || !v7) {
+        alert("Please fill all required questions 😊");
+        return;
+      }
+
+      userName = v1;
+
+      // Switch screens
+      formPage.style.display = "none";
+      quizBox.style.display = "block";
+
+      showQuestion1();
+    }
+
+    function showQuestion1() {
+      quizBox.innerHTML = `
+        <h1>Hey ${escapeHtml(userName)} 💖</h1>
+        <p>Enna Roshi panra? 💭</p>
+        <button class="quiz-btn" onclick="showQuestion2()">Paduthuruke 😴</button>
+        <button class="quiz-btn" onclick="showQuestion2()">Stranger Things Paakure 🍿</button>
+      `;
+    }
+
+    function showQuestion2() {
+      quizBox.innerHTML = `
+        <h1>Enna sapadu? 🍽️</h1>
+        <button class="quiz-btn" onclick="showFinal()">Theriyala Pappy 🤷🏻‍♀️</button>
+        <button class="quiz-btn" onclick="showFinal()">Iraal Curry 🍤</button>
+        <br>
+        <button class="quiz-btn back-btn" onclick="showQuestion1()">Back</button>
+      `;
+    }
+
+    function showFinal() {
+      quizBox.innerHTML = `
+        <h1>Sari, will you be my Valentine? ❤️</h1>
+        <button class="quiz-btn" onclick="showNo()">No 😢</button>
+        <button class="quiz-btn" onclick="showYes()">Yes 💖</button>
+        <br>
+        <button class="quiz-btn back-btn" onclick="showQuestion2()">Back</button>
+      `;
+    }
+
+    function showNo() {
+      quizBox.innerHTML = `
+        <h1 class="final-message">Po na mela pore 💔</h1>
+        <br>
+        <button class="quiz-btn back-btn" onclick="showFinal()">Back</button>
+      `;
+    }
+
+    function showYes() {
+      alert("🎉 Congratulations! You are very lucky! 🥰");
+
+      quizBox.innerHTML = `
+        <h1 class="final-message">Congratulations! 💘<br>You are very lucky 😍</h1>
+
+        <div class="gif-box">
+          <img src="${GIF_URL}" alt="Congratulations GIF">
+        </div>
+
+        <br>
+        <button class="quiz-btn back-btn" onclick="showFinal()">Back</button>
+      `;
+
+      createHearts();
+      startFireworks(4500); // fireworks for ~4.5 seconds
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-10px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+
+    // ===== Simple Fireworks =====
+    function startFireworks(durationMs) {
+      const canvas = document.getElementById("fwCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.style.display = "block";
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const particles = [];
+      const gravity = 0.06;
+
+      function burst(x, y) {
+        const count = 60 + Math.floor(Math.random() * 30);
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = 1.5 + Math.random() * 4.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s,
+            life: 60 + Math.random() * 30
+          });
+        }
+      }
+
+      const start = performance.now();
+      let lastBurst = 0;
+
+      function tick(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // new bursts
+        if (t - lastBurst > 500) {
+          lastBurst = t;
+          burst(
+            canvas.width * (0.2 + Math.random() * 0.6),
+            canvas.height * (0.2 + Math.random() * 0.4)
+          );
+        }
+
+        // draw/update
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vy += gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
+
+          const alpha = Math.max(0, Math.min(1, p.life / 90));
+          ctx.globalAlpha = alpha;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill(); // default color is fine; browser uses current fillStyle (black). We'll set white-ish:
+        }
+        // set a pleasant visible fill
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+
+        // redraw again quickly with correct fillStyle
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          const alpha = Math.max(0, Math.min(1, p.life / 90));
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+
+        if (t - start < durationMs) {
+          requestAnimationFrame(tick);
+        } else {
+          canvas.style.display = "none";
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          window.removeEventListener("resize", resize);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+      }[m]));
+    }
+  </script>
+
+</body>
+</html>
